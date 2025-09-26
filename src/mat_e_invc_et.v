@@ -2,9 +2,9 @@
 // File Name		      : mat_e_invc_et.v
 // Author		        	: Yihua Luo
 // Description		    : Matrix computation: 
-//											1) E ¡Á (Inverse C) x ET;
-//											2) E ¡Á (Inverse C) x w;
-//											3) ET ¡Á ¦¤xc;
+//											1) E Ã— (Inverse C) x ET;
+//											2) E Ã— (Inverse C) x w;
+//											3) ET Ã— Î”xc;
 // Revision History		: 
 // Date        	Description
 // 2025-07-04 	1.0, Initial release.
@@ -19,7 +19,7 @@ module mat_e_invc_et (
 		input																		mat_e_state2,
 		input																		mat_e_ins_en,
 		input		[1:0]														mat_e_ins,
-		// Matrix E ¡Á (Inverse C) Data In
+		// Matrix E Ã— (Inverse C) Data In
 		input																		mat_ec_valid,
 		input		[31:0]													mat_ec_00,
 		input		[31:0]													mat_ec_01,
@@ -51,15 +51,15 @@ module mat_e_invc_et (
 		// Vector xc Data In
 		input																		vec_xc_en,
 		input		[191:0]													vec_xc_ai,
-		// E ¡Á (Inverse C) x ET Data Out: mx0,mx1,mx2,mx3,mx4,mx5
+		// E Ã— (Inverse C) x ET Data Out: mx0,mx1,mx2,mx3,mx4,mx5
 		output																	mat_ec_et_valid,
 		output																	mat_ec_et_last,
 		output	[191:0]													mat_ec_et_value,
-		// E ¡Á (Inverse C) x w Data Out: m0,m1,m2,m3,m4,m5
+		// E Ã— (Inverse C) x w Data Out: m0,m1,m2,m3,m4,m5
 		output																	mat_ec_w_valid,
 		output																	mat_ec_w_last,
 		output	[31:0]													mat_ec_w_value,
-		// ET ¡Á ¦¤xc Data Out: v0,v1,v2
+		// ET Ã— Î”xc Data Out: v0,v1,v2
 		output																	mat_ec_xc_valid,
 		output	[95:0]													mat_ec_xc_value
 );
@@ -72,7 +72,7 @@ module mat_e_invc_et (
 	localparam	ASIZE1	= 7;								// Width of RAM Address
 
 
-	// 1	E ¡Á (Inverse C) and E transposition data allocation
+	// 1	E Ã— (Inverse C) and E transposition data allocation
 	wire	[31:0]																ma00,ma01,ma02;
 	wire	[31:0]																ma10,ma11,ma12;
 	wire	[31:0]																ma20,ma21,ma22;
@@ -303,7 +303,7 @@ module mat_e_invc_et (
 	assign	muli_107 = {mb25,mat_ec_52};
 
 
-	// 2	E ¡Á (Inverse C) and E matrix multiplication
+	// 2	E Ã— (Inverse C) and E matrix multiplication
 	wire	[107:0]																mul_ce;
 	wire	[107:0]																mul_oe;
 	wire	[31:0]																mulo_000,mulo_001,mulo_002,mulo_003,mulo_004,mulo_005,mulo_006,mulo_007,mulo_008,mulo_009;
@@ -562,9 +562,9 @@ module mat_e_invc_et (
 		// Step 1 accumulation
 	assign	s1_add_ce = mat_e_state0 & mul_oe[0] 		? {36{1'b1}} : 
 											mat_e_state1 & mul_oe[0] 		? {30'd0,{6{1'b1}}} : 
-											mat_e_state2 & mul_oe[0] 		? {27'd0,{9{1'b1}}} :					// µÚ1¼¶ÀÛ¼Ó£¬Ê¹ÓÃ1-9¼Ó·¨Æ÷
-											mat_e_state2 & s1_add_oe[0] ? {21'd0,{6{1'b1}},9'd0} : 		// µÚ2¼¶ÀÛ¼Ó£¬Ê¹ÓÃ10-15¼Ó·¨Æ÷
-											mat_e_state2 & s1_add_oe[9] ? {18'd0,{3{1'b1}},15'd0} : 	// µÚ3¼¶ÀÛ¼Ó£¬Ê¹ÓÃ16-18¼Ó·¨Æ÷
+											mat_e_state2 & mul_oe[0] 		? {27'd0,{9{1'b1}}} :					// ç¬¬1çº§ç´¯åŠ ï¼Œä½¿ç”¨1-9åŠ æ³•å™¨
+											mat_e_state2 & s1_add_oe[0] ? {21'd0,{6{1'b1}},9'd0} : 		// ç¬¬2çº§ç´¯åŠ ï¼Œä½¿ç”¨10-15åŠ æ³•å™¨
+											mat_e_state2 & s1_add_oe[9] ? {18'd0,{3{1'b1}},15'd0} : 	// ç¬¬3çº§ç´¯åŠ ï¼Œä½¿ç”¨16-18åŠ æ³•å™¨
 											36'd0;
 
 	assign	s1_addi_000 = {mulo_001,mulo_000};
@@ -746,7 +746,7 @@ module mat_e_invc_et (
 	reg																					s2_add_sw4;
 	reg		[31:0]																s2_l4_vec0,s2_l4_vec1,s2_l4_vec2;
 
-	//10¸öÊı¾İÖğ¼¶Ïà¼Ó
+	//10ä¸ªæ•°æ®é€çº§ç›¸åŠ 
 	//-- --  -- --  -- --  -- --  -- --
 	//\   /  \   /  \   /  \   /  \   /
 	// --			--		 --			--		 -- 0
@@ -842,10 +842,10 @@ module mat_e_invc_et (
 
 	assign	s2_add_ce = mat_e_state0 & s1_add_oe[0] ? {36{1'b1}} : 
 											mat_e_state1 & s1_add_oe[0] ? {30'd0,{6{1'b1}}} : 
-											mat_e_state2 & s1_add_oe[9] & s2_add_sw1 ? {33'd0,{3{1'b1}}} :																						// µÚ1¼¶10¸öÊı¾İÁ½Á½Ïà¼Ó£¬Ê¹ÓÃ1-3¼Ó·¨Æ÷
-											mat_e_state2 & s2_add_oe[0] & (s2_add_sw2[1] | s2_add_sw2[3] | s2_add_sw2[4]) ? {30'd0,{3{1'b1}},3'd0} :	// µÚ2¼¶5¸öÊı¾İÁ½Á½Ïà¼Ó£¬Ê¹ÓÃ4-6¼Ó·¨Æ÷
-											mat_e_state2 & s2_add_oe[3] & (s2_add_sw3[1] | s2_add_sw3[2]) ? {27'd0,{3{1'b1}},6'd0} :									// µÚ3¼¶3¸öÊı¾İÁ½Á½Ïà¼Ó£¬Ê¹ÓÃ7-9¼Ó·¨Æ÷
-											mat_e_state2 & s2_add_oe[6] & s2_add_sw4 ? {24'd0,{3{1'b1}},9'd0} :																				// µÚ4¼¶2¸öÊı¾İÁ½Á½Ïà¼Ó£¬Ê¹ÓÃ10-12¼Ó·¨Æ÷
+											mat_e_state2 & s1_add_oe[9] & s2_add_sw1 ? {33'd0,{3{1'b1}}} :																						// ç¬¬1çº§10ä¸ªæ•°æ®ä¸¤ä¸¤ç›¸åŠ ï¼Œä½¿ç”¨1-3åŠ æ³•å™¨
+											mat_e_state2 & s2_add_oe[0] & (s2_add_sw2[1] | s2_add_sw2[3] | s2_add_sw2[4]) ? {30'd0,{3{1'b1}},3'd0} :	// ç¬¬2çº§5ä¸ªæ•°æ®ä¸¤ä¸¤ç›¸åŠ ï¼Œä½¿ç”¨4-6åŠ æ³•å™¨
+											mat_e_state2 & s2_add_oe[3] & (s2_add_sw3[1] | s2_add_sw3[2]) ? {27'd0,{3{1'b1}},6'd0} :									// ç¬¬3çº§3ä¸ªæ•°æ®ä¸¤ä¸¤ç›¸åŠ ï¼Œä½¿ç”¨7-9åŠ æ³•å™¨
+											mat_e_state2 & s2_add_oe[6] & s2_add_sw4 ? {24'd0,{3{1'b1}},9'd0} :																				// ç¬¬4çº§2ä¸ªæ•°æ®ä¸¤ä¸¤ç›¸åŠ ï¼Œä½¿ç”¨10-12åŠ æ³•å™¨
 											36'd0;
 
 	assign	s2_addi_000 = mat_e_state2 & s1_add_oe[9] & s2_add_sw1 ? {s1_addo_015,s2_l1_vec0} : {s1_rdata_00[32*1-1:32*0],s1_addo_000};
@@ -885,7 +885,7 @@ module mat_e_invc_et (
 	assign	s2_addi_034 = {s1_rdata_05[32*5-1:32*4],s1_addo_034};
 	assign	s2_addi_035 = {s1_rdata_05[32*6-1:32*5],s1_addo_035};
 
-		// ET ¡Á ¦¤xc out
+		// ET Ã— Î”xc out
 	assign	mat_ec_xc_valid = mat_e_state2 & s2_add_oe[9];
 	assign	mat_ec_xc_value = {s2_addo_011,s2_addo_010,s2_addo_009};
 

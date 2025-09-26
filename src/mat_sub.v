@@ -2,9 +2,9 @@
 // File Name		      : mat_sub.v
 // Author		        	: Yihua Luo
 // Description		    : Matrix subtraction computation: 
-//											1) B - E ¡Á (Inverse C) x ET;
-//											2) v - E ¡Á (Inverse C) x w;
-//											3) w - ET ¡Á ¦¤xc;
+//											1) B - E Ã— (Inverse C) x ET;
+//											2) v - E Ã— (Inverse C) x w;
+//											3) w - ET Ã— Î”xc;
 // Revision History		: 
 // Date        	Description
 // 2025-07-09 	1.0, Initial release.
@@ -15,35 +15,35 @@ module mat_sub (
 		input																		aresetn,
 		// BA Control
 		input																		ba_set,
-		// E ¡Á (Inverse C) x ET Data In: mx0,mx1,mx2,mx3,mx4,mx5
+		// E Ã— (Inverse C) x ET Data In: mx0,mx1,mx2,mx3,mx4,mx5
 		input																		mat_ec_et_valid,
 		input																		mat_ec_et_last,
 		input		[191:0]													mat_ec_et_value,
 		// Matrix B Data In: mx0,mx1,mx2,mx3,mx4,mx5
 		output																	mat_b_en,
 		input		[191:0]													mat_b_ai,
-		// B - E ¡Á (Inverse C) x ET Data Out: mx0,mx1,mx2,mx3,mx4,mx5
+		// B - E Ã— (Inverse C) x ET Data Out: mx0,mx1,mx2,mx3,mx4,mx5
 		output																	mat_b_ec_et_valid,
 		output																	mat_b_ec_et_last,
 		output	[191:0]													mat_b_ec_et_value,
-		// E ¡Á (Inverse C) x w Data In: m0,m1,m2,m3,m4,m5
+		// E Ã— (Inverse C) x w Data In: m0,m1,m2,m3,m4,m5
 		input																		mat_ec_w_valid,
 		input																		mat_ec_w_last,
 		input		[31:0]													mat_ec_w_value,
 		// Vector v Data In: m0,m1,m2,m3,m4,m5
 		output																	vec_v_en,
 		input		[31:0]													vec_v_ai,
-		// v - E ¡Á (Inverse C) x w Data Out: mx0,mx1,mx2,mx3,mx4,mx5
+		// v - E Ã— (Inverse C) x w Data Out: mx0,mx1,mx2,mx3,mx4,mx5
 		output																	mat_v_ec_w_valid,
 		output																	mat_v_ec_w_last,
 		output	[31:0]													mat_v_ec_w_value,
-		// ET ¡Á ¦¤xc Data In: v0,v1,v2
+		// ET Ã— Î”xc Data In: v0,v1,v2
 		input																		mat_ec_xc_valid,
 		input		[95:0]													mat_ec_xc_value,
 		// Vector w Data In
 		input																		vec_wxc_en,
 		input		[95:0]													vec_wxc_ai,
-		// w - ET ¡Á ¦¤xc Data Out: v0,v1,v2
+		// w - ET Ã— Î”xc Data Out: v0,v1,v2
 		output																	mat_w_ec_xc_valid,
 		output	[95:0]													mat_w_ec_xc_value
 );
@@ -53,7 +53,7 @@ module mat_sub (
 	localparam	ASIZE	= 5;									// Width of RAM Address
 
 
-	// 1	Input data location filtering: B - E ¡Á (Inverse C) x ET
+	// 1	Input data location filtering: B - E Ã— (Inverse C) x ET
 	reg																					mat_ec_et_valid_d1;
 	reg		[191:0]																mat_ec_et_value_d1;
 	reg		[5:0]																	mat_ec_et_cnt;
@@ -120,7 +120,7 @@ module mat_sub (
 	assign	mat_b_ai_mux = mat_b_cut ? mat_b_ai : 192'd0;
 
 
-	// 2	ET ¡Á ¦¤xc data delay
+	// 2	ET Ã— Î”xc data delay
 	reg		[95:0]																ec_xc_value_d1,ec_xc_value_d2;
 
 	always @(posedge aclk)

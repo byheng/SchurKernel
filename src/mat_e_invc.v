@@ -2,8 +2,8 @@
 // File Name		      : mat_e_invc.v
 // Author		        	: Yihua Luo
 // Description		    : Matrix computation: 
-//											1) E ¡Á (Inverse C);
-//											2) (Inverse C) x (w - ET ¡Á ¦¤xc);
+//											1) E Ã— (Inverse C);
+//											2) (Inverse C) x (w - ET Ã— Î”xc);
 // Revision History		: 
 // Date        	Description
 // 2025-07-04 	1.0, Initial release.
@@ -23,10 +23,10 @@ module mat_e_invc (
 		input																		mat_invcxp_en,
 		input																		mat_invcxp_last,
 		input		[287:0]													mat_invcxp_ai,
-		// w - ET ¡Á ¦¤xc Data In: v0,v1,v2
+		// w - ET Ã— Î”xc Data In: v0,v1,v2
 		input																		mat_w_ec_xc_valid,
 		input		[95:0]													mat_w_ec_xc_value,
-		// Matrix E ¡Á (Inverse C) Data Out
+		// Matrix E Ã— (Inverse C) Data Out
 		output																	mat_ec_valid,
 		output	[31:0]													mat_ec_00,
 		output	[31:0]													mat_ec_01,
@@ -46,7 +46,7 @@ module mat_e_invc (
 		output	[31:0]													mat_ec_50,
 		output	[31:0]													mat_ec_51,
 		output	[31:0]													mat_ec_52,
-		// Matrix ¦¤xp Data Out
+		// Matrix Î”xp Data Out
 		output																	mat_xp_valid,
 		output																	mat_xp_last,
 		output	[95:0]													mat_xp_data
@@ -198,7 +198,7 @@ module mat_e_invc (
 	assign	muli_053 = {mb22,ma52};
 
 
-	// 2	E ¡Á (Inverse C) and E matrix multiplication
+	// 2	E Ã— (Inverse C) and E matrix multiplication
 	wire	[53:0]																mul_ce;
 	wire	[53:0]																mul_oe;
 	wire	[31:0]																mulo_000,mulo_001,mulo_002,mulo_003,mulo_004,mulo_005,mulo_006,mulo_007,mulo_008,mulo_009;
